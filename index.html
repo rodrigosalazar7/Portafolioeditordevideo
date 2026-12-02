@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rodrigo Salazar — Editor de Video</title>
+  <meta name="description" content="Portafolio de Rodrigo Salazar, editor de video especializado en reels, podcasts y contenido para YouTube.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Aplica el tema guardado (o el del sistema) antes de pintar la página
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("tema"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="#top" class="logo">RS<span class="dot"></span></a>
+    <div class="nav-links">
+      <a href="#reels">Reels</a>
+      <a href="#contacto" class="nav-cta">Contacto</a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar modo claro/oscuro"><span class="sun">☀</span><span class="moon">☾</span></button>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-text">
+    <span class="badge"><span class="dot"></span>Editor de Video · Monterrey</span>
+    <h1><span>Rodrigo Salazar<span class="accent">.</span></span></h1>
+    <p class="lead">Empecé a editar porque siempre me ha gustado crear, y la postproducción es lo que más disfruto. Llevo 7 años en Premiere Pro, con mucha experiencia en reels, y he trabajado con creadores de contenido, podcasts y marcas. Soy rápido, creativo y detallista, entiendo cada formato y cumplo los tiempos de entrega.</p>
+    <ul class="hero-tools" aria-label="Herramientas">
+      <li><span class="logo-adobe pr">Pr</span>Premiere Pro <em>7 años</em></li>
+      <li><span class="logo-adobe ps">Ps</span>Photoshop <em>6 años</em></li>
+      <li><span class="logo-adobe ae">Ae</span>After Effects <em>5 años</em></li>
+      <li><img class="logo-img" src="https://www.google.com/s2/favicons?domain=krea.ai&sz=128" alt="" loading="lazy">Krea.ai</li>
+      <li><img class="logo-img" src="https://www.google.com/s2/favicons?domain=klingai.com&sz=128" alt="" loading="lazy">Kling</li>
+      <li><img class="logo-img" src="https://www.google.com/s2/favicons?domain=higgsfield.ai&sz=128" alt="" loading="lazy">Higgsfield</li>
+    </ul>    <div class="hero-actions">
+      <a href="#reels" class="btn btn-primary">Ver reels</a>
+      <a href="assets/Rodrigo_Salazar_CV_Editor_Video.pdf" class="btn btn-ghost" download>Descargar CV</a>
+    </div>
+    </div>
+    <div class="hero-reel" id="hero-reel"></div>
+  </header>
+
+  <section class="clients" aria-label="Clientes">
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>La Mesa Norteña</span><span>El Mariana</span><span>Socialmente Incorrectas</span><span>Rivers</span><span>Xumiiz</span><span>Doctores</span><span>Arquitectos</span>
+        <span>La Mesa Norteña</span><span>El Mariana</span><span>Socialmente Incorrectas</span><span>Rivers</span><span>Xumiiz</span><span>Doctores</span><span>Arquitectos</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reels">
+    <div class="section-head">
+      <span class="kicker">01 · Lo principal</span>
+      <h2>Reels</h2>
+      <p>Formato vertical para Instagram, TikTok y Shorts.</p>
+    </div>
+    <div class="reel-groups" id="grid-reels"></div>
+  </section>
+
+  <section class="section" id="youtube">
+    <div class="section-head">
+      <span class="kicker">02</span>
+      <h2>Podcasts y YouTube</h2>
+      <p>Podcasts multicámara y streams convertidos en videos para YouTube.</p>
+    </div>
+    <div class="grid grid-wide" id="grid-youtube"></div>
+  </section>
+
+  <section class="section" id="gameplays">
+    <div class="section-head">
+      <span class="kicker">03</span>
+      <h2>Gameplays</h2>
+      <p>Videos de gameplay editados para creadores (El Mariana, Xumiiz, Rivers) y para mi canal personal.</p>
+    </div>
+    <div class="grid grid-wide" id="grid-gameplays"></div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <h2>¿Tienes un proyecto?</h2>
+    <p>Escríbeme y lo platicamos.</p>
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="https://wa.me/528115028348" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost" href="mailto:rodaazsalazar@gmail.com">rodaazsalazar@gmail.com</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Rodrigo Alberto Salazar Mata</span>
+    <span>Monterrey, N.L.</span>
+  </footer>
+
+  <script src="videos.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

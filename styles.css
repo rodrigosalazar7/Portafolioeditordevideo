@@ -1,0 +1,229 @@
+/* ---------- Colores (modo claro por defecto) ---------- */
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f3f6fd;
+  --surface: #ffffff;
+  --line: #e3e8f2;
+  --text: #0d1426;
+  --muted: #5d6781;
+  --blue: #2563eb;
+  --blue-soft: #e8efff;
+  --on-blue: #ffffff;
+  --shadow: 0 10px 30px rgba(13, 20, 38, 0.07);
+  --radius: 24px;
+  --maxw: 1440px;
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #07090f;
+  --bg-soft: #0f1420;
+  --surface: #121826;
+  --line: #1f2738;
+  --text: #f4f6fb;
+  --muted: #8f9ab3;
+  --blue: #4b82ff;
+  --blue-soft: #14213f;
+  --on-blue: #ffffff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; -webkit-font-smoothing: antialiased; transition: background 0.25s, color 0.25s; }
+a { color: inherit; text-decoration: none; }
+img, video, iframe { display: block; max-width: 100%; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: 12px; z-index: 10; max-width: var(--maxw); margin-left: auto !important; margin-right: auto !important;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin: 12px clamp(12px, 4vw, 48px) 0; padding: 10px 10px 10px 22px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow);
+}
+.logo { font-weight: 800; font-size: 20px; display: flex; align-items: center; gap: 6px; letter-spacing: -0.02em; }
+.logo .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); }
+.nav-links { display: flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 600; }
+.nav-links a { color: var(--muted); padding: 8px 14px; border-radius: 999px; transition: background 0.15s, color 0.15s; }
+.nav-links a:hover { color: var(--text); background: var(--bg-soft); }
+.nav-links .nav-cta { color: var(--on-blue); background: var(--blue); }
+.nav-links .nav-cta:hover { color: var(--on-blue); background: var(--blue); filter: brightness(1.08); }
+.theme-toggle {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg-soft);
+  color: var(--text); display: grid; place-items: center; cursor: pointer; font-size: 17px;
+}
+.theme-toggle:hover { border-color: var(--blue); }
+.theme-toggle .moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .moon { display: inline; }
+@media (max-width: 760px) { .nav-links a:not(.nav-cta) { display: none; } }
+
+/* ---------- Hero ---------- */
+.hero { padding: clamp(40px, 7vw, 80px) clamp(16px, 5vw, 64px) 32px; max-width: var(--maxw); margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 280px; gap: clamp(24px, 5vw, 72px); align-items: center; }
+
+@media (max-width: 820px) { .hero { grid-template-columns: 1fr; } .hero-reel { display: none; } }
+.badge {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+  background: var(--blue-soft); color: var(--blue); font-size: 13px; font-weight: 700;
+}
+.badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { opacity: 0.3; } }
+h1 { margin-top: 18px; font-size: clamp(38px, 5.4vw, 68px); line-height: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 0.25em; letter-spacing: -0.05em; font-weight: 800; }
+h1 .accent { color: var(--blue); }
+.lead { margin-top: 18px; max-width: 480px; font-size: clamp(15px, 1.3vw, 17px); color: var(--muted); font-weight: 500; }
+.hero-actions { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- Botones ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 14px; transition: transform 0.15s, box-shadow 0.15s, background 0.15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--blue); color: var(--on-blue); box-shadow: 0 8px 22px color-mix(in srgb, var(--blue) 35%, transparent); }
+.btn-ghost { background: var(--bg-soft); border: 1px solid var(--line); }
+.btn-ghost:hover { border-color: var(--blue); }
+
+/* ---------- Clientes ---------- */
+.clients { margin: 16px auto 0; max-width: var(--maxw); width: calc(100% - 2 * clamp(12px, 4vw, 48px)); border-radius: var(--radius); background: var(--bg-soft); overflow: hidden; }
+.marquee-track { display: flex; gap: 36px; width: max-content; padding: 14px 0; animation: marquee 30s linear infinite; }
+.marquee-track span { font-size: clamp(14px, 1.4vw, 17px); font-weight: 800; color: var(--muted); white-space: nowrap; letter-spacing: -0.02em; }
+.marquee-track span::after { content: "●"; margin-left: 36px; color: var(--blue); font-size: 8px; vertical-align: middle; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee-track, .badge .dot { animation: none; } }
+
+/* ---------- Secciones ---------- */
+.section { padding: clamp(48px, 7vw, 80px) clamp(16px, 5vw, 64px) 0; max-width: var(--maxw); margin: 0 auto; }
+.section-head { margin-bottom: 28px; }
+.kicker { display: inline-block; font-size: 13px; font-weight: 700; color: var(--blue); background: var(--blue-soft); padding: 6px 12px; border-radius: 999px; margin-bottom: 14px; }
+h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1; letter-spacing: -0.04em; font-weight: 800; }
+.section-head p { color: var(--muted); margin-top: 10px; font-weight: 500; }
+
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.chip { background: var(--bg-soft); border: 1px solid var(--line); color: var(--muted); padding: 9px 18px; border-radius: 999px; font: 700 14px var(--font); cursor: pointer; transition: all 0.15s; }
+.chip:hover { color: var(--text); border-color: var(--blue); }
+.chip.active { background: var(--blue); color: var(--on-blue); border-color: var(--blue); }
+
+/* ---------- Tarjetas de video ---------- */
+.grid { display: grid; gap: 22px; }
+.grid-reels { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+.grid-wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); transition: transform 0.2s, border-color 0.2s; }
+.card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--blue) 45%, var(--line)); }
+.card[hidden] { display: none; }
+.frame { position: relative; display: block; width: 100%; border-radius: calc(var(--radius) - 8px); overflow: hidden; background: var(--bg-soft); border: 0; }
+.grid-reels .frame { aspect-ratio: 4 / 5; }
+.grid-wide .frame { aspect-ratio: 16 / 9; }
+.frame iframe, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+
+/* Instagram: recorta la barra de perfil (arriba) y la de likes (abajo); solo se ve el video */
+.hero-reel .frame { aspect-ratio: 9 / 16; }
+.grid-reels .frame.ig, .hero-reel .frame.ig { aspect-ratio: 4 / 5; background: #000; }
+.frame.ig iframe { top: var(--ig-top, -55px); bottom: auto; height: calc(100% + 400px); }
+
+.placeholder { position: absolute; inset: 0; display: grid; place-items: center; }
+.placeholder span { color: var(--blue); background: var(--blue-soft); font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 999px; }
+
+.poster { cursor: pointer; background-size: cover; background-position: center; padding: 0; }
+.play { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--blue); box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45); transition: transform 0.15s; }
+.play::after { content: ""; position: absolute; left: 22px; top: 17px; border-left: 15px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+.poster:hover .play { transform: translate(-50%, -50%) scale(1.08); }
+
+.card-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; padding: 12px 6px 4px; font-size: 14px; }
+.card-title { font-weight: 700; }
+.card-client { color: var(--blue); background: var(--blue-soft); font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+
+/* ---------- Sobre mí ---------- */
+.about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: stretch; }
+.about-text { background: var(--bg-soft); border-radius: var(--radius); padding: clamp(22px, 3vw, 32px); font-size: clamp(15px, 1.4vw, 17px); font-weight: 500; }
+.tools { list-style: none; display: grid; gap: 10px; }
+.tools li { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; font-size: 15px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; }
+.tools li span:last-child { color: var(--blue); }
+@media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Contacto ---------- */
+.contact { margin: clamp(56px, 8vw, 96px) auto 0; max-width: var(--maxw); width: calc(100% - 2 * clamp(12px, 4vw, 48px)); padding: clamp(40px, 6vw, 64px) 24px; border-radius: 32px; text-align: center; background: var(--blue); color: #fff; }
+.contact h2 { color: #fff; }
+.contact p { margin-top: 10px; font-size: 16px; font-weight: 500; opacity: 0.85; }
+.contact-actions { margin-top: 30px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.contact .btn-primary { background: #fff; color: #1d4ed8; box-shadow: none; }
+.contact .btn-ghost { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+.contact .btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
+
+.footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 32px clamp(16px, 5vw, 64px); color: var(--muted); font-size: 13px; font-weight: 600; }
+
+/* Logos de herramientas */
+.tool-name { display: flex; align-items: center; gap: 12px; }
+.logo-adobe { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; flex: none; }
+.logo-adobe.pr, .logo-adobe.ae { background: #00005b; color: #9999ff; }
+.logo-adobe.ps { background: #001e36; color: #31a8ff; }
+.logo-img { width: 34px; height: 34px; border-radius: 8px; object-fit: contain; background: #fff; padding: 3px; flex: none; }
+
+/* ---------- Reels por filas (una por cliente) ---------- */
+.reel-groups { display: grid; gap: 40px; }
+.reel-group-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.reel-group-head h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.reel-group-head span { color: var(--blue); font-size: 13px; font-weight: 700; }
+.reel-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.reel-row .card { background: none; border: 0; box-shadow: none; padding: 0; }
+.reel-row .card:hover { transform: translateY(-4px); }
+.reel-row .frame { aspect-ratio: 9 / 16; border-radius: 20px; background: #000; }
+.reel-row .card-meta { padding: 10px 2px 0; font-size: 15px; }
+@media (max-width: 900px) {
+  .reel-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .reel-row .card { flex: 0 0 42%; scroll-snap-align: start; }
+}
+@media (max-width: 520px) { .reel-row .card { flex-basis: 62%; } }
+
+/* Ícono de Premiere junto al nombre */
+.hero-pr { width: 0.95em; height: 0.95em; border-radius: 0.2em; font-size: 1em; }
+.hero-pr { font-size: inherit; }
+h1 .hero-pr { font-size: 0.5em; width: 1.9em; height: 1.9em; border-radius: 0.4em; letter-spacing: -0.03em; }
+
+/* ---------- Carrusel de la portada ---------- */
+.carousel { max-width: 280px; margin-left: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); transform: rotate(2deg); }
+.car-viewport { position: relative; overflow: hidden; border-radius: calc(var(--radius) - 8px); }
+.car-track { display: flex; transition: transform 0.35s ease; }
+.car-slide { flex: 0 0 100%; }
+.car-slide .frame { aspect-ratio: 4 / 5; border-radius: 0; background: #000; }
+.car-drag { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; z-index: 2; }
+.car-drag:active { cursor: grabbing; }
+.car-ui { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 2px 2px; }
+.car-meta { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; text-align: center; }
+.car-title { font-weight: 700; font-size: 14px; }
+.car-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg-soft); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; flex: none; }
+.car-btn:hover { border-color: var(--blue); color: var(--blue); }
+.car-dots { display: flex; justify-content: center; gap: 5px; padding-top: 10px; }
+.car-dot { width: 6px; height: 6px; border-radius: 999px; border: 0; background: var(--line); cursor: pointer; padding: 0; transition: width 0.2s, background 0.2s; }
+.car-dot.active { width: 18px; background: var(--blue); }
+
+/* Tarjeta que abre el video en Instagram (cuando no se puede insertar) */
+.reel-row .frame.link-card, .frame.link-card { display: grid; place-items: center; background: var(--blue); color: #fff; }
+.frame.link-card.ig-link { background: linear-gradient(45deg, #feda75, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5); }
+.frame.link-card span { font-weight: 800; font-size: 14px; background: rgba(0, 0, 0, 0.25); padding: 8px 14px; border-radius: 999px; }
+
+/* Reels: acerca el video de Instagram para que llene la tarjeta (sin franjas negras) */
+.reel-row .frame.ig iframe { width: 400px; max-width: none; height: 900px; left: 0; top: 0; right: auto; bottom: auto; transform-origin: 0 0; }
+.section { padding-left: clamp(16px, 4vw, 56px); padding-right: clamp(16px, 4vw, 56px); }
+.hero { grid-template-columns: 1fr 300px; }
+.carousel { max-width: 300px; }
+
+/* Descripción corta debajo del nombre de cada fila de reels */
+.reel-group-desc { margin: -6px 0 18px; color: var(--muted, #5b6478); font-size: 15px; font-weight: 500; max-width: 720px; }
+
+/* Hero más grande: llena el espacio junto al carrusel */
+.hero h1 { font-size: clamp(40px, 6.4vw, 104px); margin-top: 22px; flex-wrap: nowrap; white-space: nowrap; }
+@media (max-width: 600px) { .hero h1 { font-size: 11vw; } }
+.hero .badge { font-size: 15px; padding: 10px 18px; }
+.hero .lead { font-size: clamp(16px, 1.6vw, 22px); max-width: 640px; margin-top: 24px; }
+.hero .hero-actions { margin-top: 34px; }
+.hero .hero-actions .btn { font-size: 16px; padding: 15px 28px; }
+.hero { grid-template-columns: 1fr 340px; }
+.hero .carousel { max-width: 340px; }
+
+/* Sobre mí + herramientas dentro de la portada */
+.hero .lead { max-width: 720px; }
+.hero-tools { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; max-width: 760px; }
+.hero-tools li { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-soft); font-size: 14px; font-weight: 700; }
+.hero-tools li em { font-style: normal; color: var(--blue); font-weight: 700; }
+.hero-tools .logo-adobe, .hero-tools .logo-img { width: 30px; height: 30px; border-radius: 50%; font-size: 13px; }
